@@ -100,7 +100,14 @@ To run all tests, do:
 npm test
 ```
 
-This includes linting and running the unit and integration tests. After the tests have completed, the task ends, so this can be used for automated tests in a continuous integration scenario.
+This includes linting and running the unit and integration tests headless with code coverage, using [ui5-test-runner](https://www.npmjs.com/package/ui5-test-runner). It starts its own server with code instrumentation on port 8081 (`npm run start-coverage`), so it does not interfere with a development server you may have running via `npm start`. After the tests have completed, the task ends, so this can be used for automated tests in a continuous integration scenario. The coverage report can be found in `coverage/lcov-report/index.html`, the test report in `report/report.html`.
+
+The tests are executed in a Chrome browser controlled by [puppeteer](https://pptr.dev/). As this project disables npm install scripts (see `.npmrc`), the browser is not downloaded during `npm install`, but by the `test-browser` script, which is run automatically before the tests (it does nothing when the browser is already present).
+
+To run the tests against an already running server, use:
+
+- `npm run test-runner` while `npm start` is running (without coverage)
+- `npm run test-runner-coverage` while `npm run start-coverage` is running (with coverage)
 
 ### Run Specific Tests Manually
 
@@ -111,8 +118,8 @@ You can manually open test pages by running `npm start` and then opening one of 
 - Integration tests: http://localhost:8080/test/integration/opaTests.qunit.html
 - Both kinds of tests: http://localhost:8080/test/testsuite.qunit.html
   <% } else { %>
-- Unit tests: http://localhost:8080/test/Test.qunit.html?testsuite=test-resources/com/myorg/myapp/testsuite.qunit&test=unit/unitTests
-- Integration tests: http://localhost:8080/test/Test.qunit.html?testsuite=test-resources%2Fcom%2Fmyorg%2Fmyapp%2Ftestsuite.qunit&test=integration%2FopaTests
+- Unit tests: http://localhost:8080/test/Test.qunit.html?testsuite=test-resources/<%= appURI %>/testsuite.qunit&test=unit/unitTests
+- Integration tests: http://localhost:8080/test/Test.qunit.html?testsuite=test-resources/<%= appURI %>/testsuite.qunit&test=integration/opaTests
 - Both kinds of tests: http://localhost:8080/test-resources/sap/ui/qunit/testrunner.html?testpage=%2Ftest%2Ftestsuite.qunit.html&autostart=true
   <% } %>
 
