@@ -26,7 +26,7 @@ async function generate(options = {}, answers = {}, failingCommand, gitUserName)
 		.withAnswers(answers)
 		.onGenerator((generator) => {
 			if (gitUserName !== undefined) {
-				generator.user.git.name = () => gitUserName || undefined; // simulate the git configuration
+				generator.git.name = async () => gitUserName || undefined; // simulate the git configuration
 			}
 			const prompt = generator.prompt.bind(generator);
 			generator.prompt = (questions) => {
@@ -38,7 +38,7 @@ async function generate(options = {}, answers = {}, failingCommand, gitUserName)
 				notices.push(...args);
 				return log(...args);
 			};
-			generator.spawnCommandSync = (command, args) => {
+			generator.spawnSync = (command, args) => {
 				commands.push([command, args]);
 				if (failingCommand && command === failingCommand[0] && args[0] === failingCommand[1]) {
 					throw new Error(`Command failed with exit code 128: ${command} ${args.join(" ")}`);
